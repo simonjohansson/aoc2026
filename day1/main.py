@@ -1,13 +1,10 @@
-from collections import defaultdict, Counter
-from functools import reduce
+from math import prod
+from collections import Counter
 
-
-def part1() -> int:
+def parts() -> (int, int):
     nums = [int(line.strip()) for line in open("input.txt")]
-    counts = Counter(nums)
-    most_common = [x[0] for x in counts.most_common(3)]
-    return reduce(lambda result, curr: result * curr, most_common)
+    sorted_by_freq = [num for (num, freq) in Counter(nums).most_common()]
+    return prod(sorted_by_freq[0:3]), prod(sorted_by_freq[-3:])
 
 if __name__ == "__main__":
-    print(part1())
-
+    print(parts())
